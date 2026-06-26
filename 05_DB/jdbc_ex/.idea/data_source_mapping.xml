@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/52530a00-a662-43dd-a549-92d6692a1bf2/console.sql" value="52530a00-a662-43dd-a549-92d6692a1bf2" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/52530a00-a662-43dd-a549-92d6692a1bf2/console_1.sql" value="52530a00-a662-43dd-a549-92d6692a1bf2" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/52530a00-a662-43dd-a549-92d6692a1bf2/console_2.sql" value="52530a00-a662-43dd-a549-92d6692a1bf2" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/85ad3b09-ae70-4d5d-a266-7d3023fd5169/console.sql" value="85ad3b09-ae70-4d5d-a266-7d3023fd5169" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/85ad3b09-ae70-4d5d-a266-7d3023fd5169/console_1.sql" value="85ad3b09-ae70-4d5d-a266-7d3023fd5169" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/85ad3b09-ae70-4d5d-a266-7d3023fd5169/console_10.sql" value="85ad3b09-ae70-4d5d-a266-7d3023fd5169" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/85ad3b09-ae70-4d5d-a266-7d3023fd5169/console_11.sql" value="85ad3b09-ae70-4d5d-a266-7d3023fd5169" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/85ad3b09-ae70-4d5d-a266-7d3023fd5169/console_2.sql" value="85ad3b09-ae70-4d5d-a266-7d3023fd5169" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/85ad3b09-ae70-4d5d-a266-7d3023fd5169/console_3.sql" value="85ad3b09-ae70-4d5d-a266-7d3023fd5169" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/85ad3b09-ae70-4d5d-a266-7d3023fd5169/console_4.sql" value="85ad3b09-ae70-4d5d-a266-7d3023fd5169" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/85ad3b09-ae70-4d5d-a266-7d3023fd5169/console_5.sql" value="85ad3b09-ae70-4d5d-a266-7d3023fd5169" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/85ad3b09-ae70-4d5d-a266-7d3023fd5169/console_6.sql" value="85ad3b09-ae70-4d5d-a266-7d3023fd5169" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/85ad3b09-ae70-4d5d-a266-7d3023fd5169/console_7.sql" value="85ad3b09-ae70-4d5d-a266-7d3023fd5169" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/85ad3b09-ae70-4d5d-a266-7d3023fd5169/console_8.sql" value="85ad3b09-ae70-4d5d-a266-7d3023fd5169" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/85ad3b09-ae70-4d5d-a266-7d3023fd5169/console_9.sql" value="85ad3b09-ae70-4d5d-a266-7d3023fd5169" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/a322bbab-de19-4bf5-8989-15fda1df2111/console.sql" value="a322bbab-de19-4bf5-8989-15fda1df2111" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/a322bbab-de19-4bf5-8989-15fda1df2111/console_1.sql" value="a322bbab-de19-4bf5-8989-15fda1df2111" />
+  </component>
+</project>

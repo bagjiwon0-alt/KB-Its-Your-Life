@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script>
+      // 호이스팅(함수는 위로 끌어올려져서 실행됨) 때문에 익명함수를 이용(호이스팅되지 않음)해서 변수에 담음.
+      window.onload = function () {
+        let header = '';
+        for (let i = 0; i < 10; i++) {
+          header += `<h1>Header - ${i}</h1> `;
+        }
+
+        document.body.innerHTML = header;
+        // document.body.textContent = header;
+      };
+    </script>
+  </head>
+  <body></body>
+</html>

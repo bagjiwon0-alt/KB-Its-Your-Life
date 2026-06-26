@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="file://$PROJECT_DIR$/src/main/resources/org/scoula/board/mapper/BoardMapper.xml" value="e2b3f0e7-a6f9-439e-887c-1fe31f5ab839" />
+  </component>
+</project>

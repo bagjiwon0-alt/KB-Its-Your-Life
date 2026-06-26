@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // 합계 저장용 변수
+      let sum = 0; // 전역 변수
+      for (let i = 0; i <= 100; i++) {
+        // i 는 지역변수(함수 내에서만 쓸수 있는..)
+        // 누적
+        // sum = sum + i;
+        sum += i;
+      }
+      alert(sum);
+      //   alert(i);
+      // ReferenceError: i is not defined
+      // -> i는 for문 안에서만 사용가능하다.
+      // let(i)은 블록{}scope 안에서만 살아있다.
+    </script>
+  </body>
+</html>

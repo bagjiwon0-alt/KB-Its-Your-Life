@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script>
+      window.onload = function () {
+        document.body.setAttribute('data-custom', 'value');
+        // 요소.setAttribute("속성명","속성값")   ->요소: body나 input 같은..
+        // -> 해당 요소의 속성명="속성값"으로 추가해준다.
+
+        let value = document.body.getAttribute('data-custom');
+        // 요소.getAttribute("속성명") : 속성값 얻어오기
+
+        // value라는 변수에 data-custom의 속성값인 "value"가 저장됨
+        alert(value);
+      };
+    </script>
+  </head>
+  <body>
+    <div>practice</div>
+
+    <script>
+      // document.getElementsByTagName()
+      //    -> 얻어오는 요소가 하나여도 배열에 담긴다.  => 인덱스 번호를 꼭 붙여줘야함
+      document.getElementsByTagName('div')[0].style.color = 'red';
+
+      // 요소 잘 얻어왔는지 콘솔에 출력해보기
+      console.log(document.getElementsByTagName('div'));
+      // div 태그에 id 속성 추가 - id명 : practice
+      document.querySelector('div').setAttribute('id', 'practice');
+
+      // div 태그에 class속성 추가 - class명: pr
+      document.querySelector('div').setAttribute('class', 'pr');
+
+      // 잘 나왓는지 확인해보기.
+      let prac = document.querySelector('div').getAttribute('id');
+      let practic = document.querySelector('div').getAttribute('class');
+      alert(prac);
+      alert(practic);
+    </script>
+  </body>
+</html>

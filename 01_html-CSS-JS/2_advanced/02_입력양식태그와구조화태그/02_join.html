@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <form>
+      <fieldset>
+        <legend>회원가입</legend>
+        <table>
+          <tr>
+            <th>
+              <label for="id">사용자 ID</label>
+            </th>
+            <td><input type="text" id="id" name="id" /></td>
+          </tr>
+          <tr>
+            <th>
+              <label for="password">비밀번호</label>
+            </th>
+            <td><input type="password" id="password" name="password" /></td>
+          </tr>
+
+          <tr>
+            <th>
+              <label for="username">비밀번호 확인</label>
+            </th>
+            <td><input type="text" id="username" name="password" /></td>
+          </tr>
+
+          <tr>
+            <th>성별</th>
+            <td>
+              <input type="radio" id="man" value="m" name="gender" />
+              <label for="man">남</label>
+
+              <input type="radio" id="woman" value="m" name="gender" />
+              <label for="woman">여</label>
+            </td>
+          </tr>
+          <tr>
+            <th>취미</th>
+            <td>
+              <input type="checkbox" id="soccer" value="soccer" name="hobby" />
+              <label for="soccer">축구</label>
+              <input type="checkbox" id="base" value="base" name="hobby" />
+              <label for="base">야구</label>
+              <input type="checkbox" id="bally" value="bally" name="hobby" />
+              <label for="bally">배구</label>
+              <input type="checkbox" id="basket" value="basket" name="hobby" />
+              <label for="basket">농구</label>
+            </td>
+          </tr>
+          <tr>
+            <th>
+              <label for="email">이메일</label>
+            </th>
+            <td><input type="email" id="email" name="email" /></td>
+          </tr>
+          <tr>
+            <th>역할</th>
+            <td>
+              <select>
+                <option>ADMIN</option>
+                <option>관리자</option>
+                <option>일반회원</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="2">
+              <input type="submit" value="확인" />
+              <input type="reset" value="다시쓰기" />
+            </td>
+          </tr>
+        </table>
+      </fieldset>
+    </form>
+  </body>
+</html>

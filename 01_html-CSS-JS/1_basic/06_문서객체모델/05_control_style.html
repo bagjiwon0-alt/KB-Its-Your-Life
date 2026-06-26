@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script>
+      window.onload = function () {
+        let divided = '';
+        for (let i = 0; i < 256; i++) {
+          divided += '<div></div>';
+        }
+        document.body.innerHTML = divided;
+
+        // .querySelectorAll('CSS선택자')
+        let divs = document.querySelectorAll('div');
+
+        for (let i = 0; i < divs.length; i++) {
+          let divi = divs[i];
+
+          divi.style.height = '2px';
+          divi.style.background = `rgb(${i}, ${i}, ${i})`;
+        }
+      };
+    </script>
+  </head>
+  <body></body>
+</html>

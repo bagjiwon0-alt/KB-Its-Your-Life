@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- 실제 사용 시 네임스페이스를 인터페이스 경로로 변경 -->
+<mapper namespace="org.scoula.board.mapper.BoardMapper">
+    <!-- 여기에 SQL 매핑 정의 -->
+<!--resultType: The fully qualified class name or alias for the expected type that will be returned from this statement. Note that in the case of collections, this should be the type that the collection contains, not the type of the collection itself. Use resultType OR resultMap, not both.-->
+    <select id="getList" resultType="BoardVO">
+        <![CDATA[
+            select * from tbl_board order by no desc
+        ]]>
+    </select>
+
+    <select id="get" resultType="BoardVO">
+        <![CDATA[
+            select * from tbl_board where no = #{no}
+        ]]>
+    </select>
+
+    <insert id="create" >
+        <![CDATA[
+            insert into tbl_board(title,content,writer)
+            values (#{title},#{content},#{writer})
+        ]]>
+        <selectKey keyProperty="no" keyColumn="no" order="AFTER" resultType="Long">
+            select last_insert_id();
+        </selectKey>
+<!--
+selectKey 작동: order="AFTER" 설정에 의해,
+방금 DB가 만든 10이라는 숫자를 쏙 뽑아와서
+board.setNo(10)을 자동으로 실행함 ➡️ [board의 no가 10으로 채워짐!]
+-->
+    </insert>
+
+    <update id="update" >
+        <![CDATA[
+            update tbl_board
+            set title = #{title}, content= #{content}, writer=#{writer}
+            where no = #{no}
+        ]]>
+    </update>
+
+    <delete id="delete">
+        <![CDATA[
+            delete from tbl_board
+            where no = #{no}
+        ]]>
+    </delete>
+</mapper>

@@ -1,0 +1,54 @@
+package org.scoula.jdbc_ex.dao;
+
+import org.scoula.jdbc_ex.common.JDBCUtil;
+import org.scoula.jdbc_ex.domain.UserVo;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.util.List;
+import java.util.Optional;
+
+public class UserDaoImpl implements UserDao {
+    Connection conn = JDBCUtil.getConnection();
+
+    // USERS 테이블 관련 SQL 명령어
+    private String USER_LIST = "select * from users";
+    private String USER_GET = "select * from users where id = ?";
+    private String USER_INSERT = "insert into users values(?, ?, ?, ?)";
+    private String USER_UPDATE = "update users set name = ?, role = ? where id = ?";
+    private String USER_DELETE = "delete from users where id = ?";
+
+    @Override
+    public int create(UserVo user) throws SQLException {
+        // 4. sql문 객체 생성 --> 5. sql전송 --> 6. sql실행 --> 7. 결과 반환 --> 8. close()
+        try(PreparedStatement pstmt = conn.prepareStatement(USER_INSERT)){
+            pstmt.setString(1,user.getId());
+            pstmt.setString(2,user.getPassword());
+            pstmt.setString(3,user.getName());
+            pstmt.setString(4,user.getRole());
+            return pstmt.executeUpdate();
+        }
+
+    }
+
+    @Override
+    public List<UserVo> getList() throws SQLException {
+        return List.of();
+    }
+
+    @Override
+    public Optional<UserVo> get(String id) throws SQLException {
+        return Optional.empty();
+    }
+
+    @Override
+    public int update(UserVo user) throws SQLException {
+        return 0;
+    }
+
+    @Override
+    public int delete(String id) throws SQLException {
+        return 0;
+    }
+}

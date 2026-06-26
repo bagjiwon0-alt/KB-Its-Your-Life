@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #longbox {
+        width: 400px;
+        height: 100px;
+        border: 5px solid;
+        position: relative;
+        /* 상대적인 위치로 지정해준다!!!*/
+        overflow: hidden;
+      }
+      .box {
+        width: 100px;
+        height: 100px;
+        /* position: absolute; */
+      }
+      div.box:first-child {
+        /* width: 100px;
+        height: 100px; */
+        background-color: red;
+        position: absolute;
+        left: 10px;
+        top: 10px;
+      }
+      div.box:nth-child(2) {
+        /* width: 100px;
+        height: 100px; */
+        background-color: green;
+        position: absolute;
+        left: 50px;
+        top: 50px;
+      }
+      div.box:last-child {
+        /* width: 100px;
+        height: 100px; */
+        background-color: blue;
+        position: absolute;
+        left: 90px;
+        top: 90px;
+      }
+      #low {
+        position: absolute;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Lorem ipsum dolor amet</h1>
+
+    <div id="longbox">
+      <div id="low">
+        <div class="box"></div>
+        <div class="box"></div>
+        <div class="box"></div>
+      </div>
+    </div>
+
+    <!-- <div id="low">
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+    </div> -->
+    <h1>Lorem ipsum dolor amet</h1>
+  </body>
+</html>

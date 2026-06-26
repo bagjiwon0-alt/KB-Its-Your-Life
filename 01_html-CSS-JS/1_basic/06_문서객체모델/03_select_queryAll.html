@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <script>
+    // 문서가 다 읽히고 나면 함수를 수행하겠다.
+    window.onload = function () {
+      // document: 문서에서 요소 선택할건데, 요소 중 어떤 요소 선택할거냐면 querySelectorAll('h1')
+      // 주의: CSS선택자를 써야함 #이나 . 등
+      let headers = document.querySelectorAll('h1');
+      // 요소를 여러 개 접근하는 경우(querySelectorAll처럼) [배.열.] 형태로 반환됨.
+      // -> 배열내의 요소에 CSS, 이벤트 등을 적용하고 싶으면
+      //      인덱스 번호를 이용하여 요소 하나.하나.에 직.접. 적용해야한다.
+      //  그래서 for문 이용함
+
+      for (let i = 0; i < headers.length; i++) {
+        // 변수를 선언합니다.
+        let header = headers[i];
+        header.style.color = 'orange';
+        header.style.backgroundColor = 'red';
+        header.innerHTML = 'From JavaScript';
+      }
+    };
+  </script>
+  <body>
+    <h1>Header</h1>
+    <h1>Header</h1>
+    <h1>Header</h1>
+  </body>
+</html>

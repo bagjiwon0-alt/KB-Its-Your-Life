@@ -1,0 +1,267 @@
+-- -----------------------------------------
+-- 	SQL문제 1번
+-- -----------------------------------------
+-- 1-1
+SELECT * FROM city;
+
+-- 1-2
+SELECT Language, Percentage
+FROM countrylanguage
+WHERE CountryCode = 'CHE';
+
+-- 1-3
+INSERT INTO city(Name, CountryCode, District, Population) VALUES('Giza','EGY','Giza',2221868);
+
+-- 1-4
+UPDATE city
+SET Name = 'GoodSite'
+WHERE CountryCode = 'PNG';
+
+-- 1-5
+SELECT * FROM country
+ORDER BY Name DESC;
+
+-- -----------------------------------------
+-- 	SQL문제 2번
+-- -----------------------------------------
+-- 2-1
+SELECT UPPER(Name)
+FROM city;
+
+-- 2-2
+SELECT CONCAT(ID,'-',CountryCode)
+FROM city;
+
+-- 2-3
+
+
+-- 2-4
+SELECT AVG(Population)
+FROM city;
+
+-- 2-5
+SELECT Continent, MAX(GNP)
+FROM country
+GROUP BY Continent
+ORDER BY MAX(GNP);
+
+-- -----------------------------------------
+-- 	SQL문제 3번
+-- -----------------------------------------
+-- 3-1
+SELECT CI.Name, CO.Name
+FROM city CI
+INNER JOIN country CO ON CountryCode = Code;
+
+-- 3-2
+SELECT Name 'CountryName', Language
+FROM country
+LEFT JOIN countrylanguage ON Code = CountryCode;
+
+-- 3-3
+SELECT Name
+FROM city
+WHERE Population = (SELECT Max(Population) FROM city);
+
+-- -----------------------------------------
+-- 	JDBC문제 4번
+-- -----------------------------------------
+-- 4-1
+SELECT Code, CO.Name
+FROM city CI
+INNER JOIN country CO ON CountryCode = Code
+GROUP BY CO.Name,Code
+HAVING COUNT(CO.Name) > 1;
+
+-- 4-2
+SELECT Code, CO.Name, GROUP_CONCAT(CI.Name SEPARATOR ',') AS CITIES, COUNT(CO.Name) AS CITY_COUNT
+FROM city CI
+    LEFT OUTER JOIN country CO ON CountryCode = Code
+GROUP BY CO.Name, Code
+ORDER BY CITY_COUNT DESC;
+
+-- 4-3
+CREATE VIEW Country_Cities
+AS
+SELECT Code, CO.Name, GROUP_CONCAT(CI.Name SEPARATOR ',') AS CITIES, COUNT(CO.Name) AS CITY_COUNT
+FROM city CI
+         RIGHT OUTER JOIN country CO ON CountryCode = Code
+GROUP BY CO.Name, Code
+ORDER BY CITY_COUNT DESC;
+
+-- 4-4
+CREATE VIEW v_usertbl
+AS
+SELECT Code, CO.Name, GROUP_CONCAT(CI.Name SEPARATOR ',') AS CITIES, COUNT(CO.Name) AS CITY_COUNT
+FROM city CI
+         RIGHT OUTER JOIN country CO ON CountryCode = Code
+GROUP BY CO.Name, Code
+HAVING COUNT(CO.Name) > 1
+ORDER BY CITY_COUNT DESC;
+
+-- -----------------------------------------
+-- 	JDBC문제 5번
+-- -----------------------------------------
+-- 5-1
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+
+-- 5-2
+String sql = "INSERT INTO city(Name, CountryCode, District, Population) VALUES (?,?,?,?)";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, city.getName());
+            pstmt.setString(2, city.getCountryCode());
+            pstmt.setString(3, city.getDistrict());
+            pstmt.setInt(4, city.getPopulation());
+            // int count = pstmt.executeUpdate();
+        }
+
+-- -----------------------------------------
+-- 	JDBC문제 6번
+-- -----------------------------------------
+-- 6-1
+ String sql = "SELECT * FROM city ORDER BY population DESC LIMIT ?";
+        City city = null;
+        List<City> cityList = new ArrayList<>();
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, size);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                while (rs.next()) {
+                    city = new City();
+                    city.setId(rs.getInt(1));
+                    city.setName(rs.getString(2));
+                    city.setCountryCode(rs.getString(3));
+                    city.setDistrict(rs.getString(4));
+                    city.setPopulation(rs.getInt(5));
+                    cityList.add(city);
+                }
+            }
+        }
+
+        return cityList;
+
+-- 6-2
+        System.out.println("아이디>> " + city.getId() + ",   국가코드>> " + city.getCountryCode() + ",   지역명>> " + city.getName() + ",   인구수>> " + city.getPopulation());
+
+-- -----------------------------------------
+-- 	JDBC문제 7번
+-- -----------------------------------------
+-- 7-1
+        String sql = "SELECT * FROM city WHERE ID = ?";
+        City city = null;
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    city = new City();
+                    city.setId(rs.getInt(1));
+                    city.setName(rs.getString(2));
+                    city.setCountryCode(rs.getString(3));
+                    city.setDistrict(rs.getString(4));
+                    city.setPopulation(rs.getInt(5));
+                }
+            }
+        }
+
+        return city;
+
+-- 7-2
+System.out.print("추출할 도시 ID>>  ");
+        int id = sc.nextInt();
+        City selectedCity = cityDao.selectOne(id);
+        if (selectedCity == null) {
+            System.out.println("해당 도시가 없습니다.");
+        } else {
+            System.out.println("아이디>> " + selectedCity.getId() + ",   국가코드>> " + selectedCity.getCountryCode() + ",   지역명>> " + selectedCity.getName() + ",   인구수>> " + selectedCity.getPopulation());
+        }
+
+-- -----------------------------------------
+-- 	JDBC문제 8번
+-- -----------------------------------------
+-- 8-1
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class Country {
+    private String code;
+    private String name;
+    private String continent;
+    private int surfaceArea;
+}
+
+-- 8-2
+  public Country getCountry(String code) throws SQLException {
+        String sql = "SELECT Code, CO.Name, Continent, SurfaceArea, ID, CI.Name, District, CI.Population " +
+                "FROM city CI " +
+                "JOIN country CO ON CI.CountryCode = CO.Code " +
+                "WHERE Code = ?" +
+                "LIMIT 1";
+        Country country = null;
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, code);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    country = new Country();
+                    country.setCode(rs.getString(1));
+                    country.setName(rs.getString(2));
+                    country.setContinent(rs.getString(3));
+                    country.setSurfaceArea(rs.getInt(4));
+                }
+                return country;
+            }
+        }
+    }
+
+    public List<City> selectThings(String code) throws SQLException {
+        String sql = "SELECT Code, CO.Name, Continent, SurfaceArea, ID, CI.Name, District, CI.Population " +
+                "FROM city CI " +
+                "JOIN country CO ON CI.CountryCode = CO.Code " +
+                "WHERE Code = ?";
+        City city = null;
+        List<City> cityList = new ArrayList<>();
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, code);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                while (rs.next()) {
+                    city = new City();
+                    city.setId(rs.getInt("ID"));
+                    city.setName(rs.getString("CO.Name"));
+                    city.setDistrict(rs.getString("District"));
+                    city.setPopulation(rs.getInt("Population"));
+
+                    cityList.add(city);
+                }
+                return cityList;
+            }
+        }
+
+    }
+
+
+-- 8-3
+public void showCountry() throws SQLException {
+        System.out.print("국가 코드>>  ");
+        String code = sc.next();
+        Country selectedCountry = cityDao.getCountry(code);
+        if (selectedCountry == null) {
+            System.out.println("해당 도시가 없습니다.");
+        } else {
+            System.out.println("국가코드: " + selectedCountry.getCode());
+            System.out.println("국가명: " + selectedCountry.getName());
+            System.out.println("대륙: " + selectedCountry.getContinent());
+            System.out.println("면적: " + selectedCountry.getSurfaceArea());
+        }
+        System.out.println("---------------------");
+        List<City> cityList = cityDao.selectThings(code);
+        for (City city : cityList) {
+            System.out.println("City id: " + city.getId());
+            System.out.println("도시명: " + city.getName());
+            System.out.println("권역: " + city.getDistrict());
+            System.out.println("인구수: " + city.getPopulation());
+            System.out.println("---------------------");
+        }
+
+    }
